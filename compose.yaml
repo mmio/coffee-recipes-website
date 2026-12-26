@@ -1,0 +1,7 @@
+services:
+  coffee-recipes:
+    build: .
+    image: coffee-recipes:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
