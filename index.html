@@ -30,9 +30,50 @@ article img {
 article h3 { margin: 0 0 12px; font-size: 1.4rem; }
 article p { margin: 12px 0 0; }
 article tr + tr td { border-top: 1px solid #faf7f0; }
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
   article { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   article h3 { text-align: center; }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    color: #222;
+    font-size: 10.5pt;
+    line-height: 1.25;
+  }
+  body, table { background: white; }
+  nav, header details, a[href="#top"] { display: none; }
+  a { color: inherit; }
+  section, h1, header p, footer p { margin: 0; }
+  h1 { font-size: 20pt; }
+  h2 { margin: 3mm 0 1mm; font-size: 16pt; }
+  section > p { margin: 1mm 0 2mm; }
+  section > table td { padding: 0 2mm; }
+  section > table font { print-color-adjust: exact; }
+  h2, section > table, section > p { break-after: avoid; }
+
+  article {
+    box-sizing: border-box;
+    min-height: 67mm;
+    grid-template-columns: 45mm minmax(0, 1fr);
+    gap: 6mm;
+    padding: 4mm 0;
+    border-top: 0.5pt solid #999;
+    break-inside: avoid;
+  }
+  article img { width: 45mm; }
+  article h3 { margin-bottom: 1mm; font-size: 14pt; }
+  article td { padding: 0.5mm 1mm; }
+  article tr + tr td { border-color: #ddd; }
+  article p { margin-top: 1.5mm; }
+  footer { break-before: avoid; }
 }
 </style>
 </head>
