@@ -131,16 +131,95 @@
           break-before: avoid;
         }
       }
+
+      .theme,
+      .light-label {
+        display: none;
+      }
+
+      @media screen {
+        :root {
+          color-scheme: light dark;
+        }
+
+        @supports selector(:has(*)) and (color: light-dark(black, white)) {
+          .preferences {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+          }
+
+          .theme {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            accent-color: light-dark(#704029, #efbd91);
+          }
+
+          :root:has(#theme-toggle:checked) {
+            color-scheme: dark;
+          }
+
+          @media (prefers-color-scheme: dark) {
+            :root:has(#theme-toggle:checked) {
+              color-scheme: light;
+            }
+
+            .dark-label {
+              display: none;
+            }
+
+            .light-label {
+              display: inline;
+            }
+          }
+        }
+
+        body {
+          background: light-dark(#faf7f0, #211a16);
+          color: light-dark(#332318, #faf0e4);
+        }
+
+        a:any-link {
+          color: light-dark(#704029, #efbd91);
+        }
+
+        table {
+          background: light-dark(#e6daca, #392d26);
+        }
+
+        article table {
+          background: light-dark(#f0e5d7, #392d26);
+        }
+
+        article {
+          border-color: light-dark(#ddcebc, #614d40);
+        }
+
+        article tr + tr td {
+          border-color: light-dark(#faf7f0, #614d40);
+        }
+      }
     </style>
   </head>
   <body bgcolor="#faf7f0" text="#332318" link="#704029" vlink="#704029">
     <center>
       <header id="top">
-        <nav aria-label="Language">
-          <a href="index.html" lang="sk" hreflang="sk">Slovenčina</a>
-          ·
-          <strong aria-current="page">English</strong>
-        </nav>
+        <div class="preferences">
+          <nav aria-label="Language">
+            <a href="index.html" lang="sk" hreflang="sk">Slovenčina</a>
+            ·
+            <strong aria-current="page">English</strong>
+          </nav>
+          <label class="theme">
+            <input id="theme-toggle" type="checkbox" autocomplete="off" />
+            <span class="dark-label">Dark mode</span>
+            <span class="light-label">Light mode</span>
+          </label>
+        </div>
         <h1>Espresso drinks</h1>
         <p>20 recipes with amounts and steps for one cup each.</p>
         <nav aria-label="Categories">
