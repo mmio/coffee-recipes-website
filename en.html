@@ -138,7 +138,11 @@
       }
 
       @media screen {
-        @supports selector(body:has(input:checked)) {
+        :root {
+          color-scheme: light dark;
+        }
+
+        @supports selector(:has(*)) and (color: light-dark(black, white)) {
           .preferences {
             display: flex;
             justify-content: center;
@@ -152,68 +156,16 @@
             align-items: center;
             gap: 0.25rem;
             cursor: pointer;
-            accent-color: var(--link, #704029);
+            accent-color: light-dark(#704029, #efbd91);
           }
 
-          @media (prefers-color-scheme: light) {
-            html:has(#theme-toggle:checked) {
-              color-scheme: dark;
-              scrollbar-color: #ad907c #211a16;
-            }
-
-            body:has(#theme-toggle:checked) {
-              --link: #efbd91;
-              --page: #211a16;
-              --text: #faf0e4;
-              --legend: #392d26;
-              --table: #392d26;
-              --border: #614d40;
-              --row-border: #614d40;
-              --caramel: #493427;
-              --sage: #303e38;
-              --olive: #384132;
-              --stone: #403b35;
-              --sand: #443930;
-              --cocoa: #49312b;
-              --rose: #493336;
-              --almond: #4b3b2e;
-              --caption: #fff2df;
-              --shadow: #000;
-              --coffee: #d88a59;
-              --water: #84c6e2;
-              --milk: #ffda95;
-              --mint: #89cc92;
-            }
+          :root:has(#theme-toggle:checked) {
+            color-scheme: dark;
           }
 
           @media (prefers-color-scheme: dark) {
-            html:not(:has(#theme-toggle:checked)) {
-              color-scheme: dark;
-              scrollbar-color: #ad907c #211a16;
-            }
-
-            body:not(:has(#theme-toggle:checked)) {
-              --link: #efbd91;
-              --page: #211a16;
-              --text: #faf0e4;
-              --legend: #392d26;
-              --table: #392d26;
-              --border: #614d40;
-              --row-border: #614d40;
-              --caramel: #493427;
-              --sage: #303e38;
-              --olive: #384132;
-              --stone: #403b35;
-              --sand: #443930;
-              --cocoa: #49312b;
-              --rose: #493336;
-              --almond: #4b3b2e;
-              --caption: #fff2df;
-              --shadow: #000;
-              --coffee: #d88a59;
-              --water: #84c6e2;
-              --milk: #ffda95;
-              --mint: #89cc92;
+            :root:has(#theme-toggle:checked) {
+              color-scheme: light;
             }
 
             .dark-label {
@@ -227,83 +179,83 @@
         }
 
         body {
-          background: var(--page, #faf7f0);
-          color: var(--text, #332318);
+          background: light-dark(#faf7f0, #211a16);
+          color: light-dark(#332318, #faf0e4);
         }
 
         a:any-link {
-          color: var(--link, #704029);
+          color: light-dark(#704029, #efbd91);
         }
 
         table {
-          background: var(--legend, #e6daca);
+          background: light-dark(#e6daca, #392d26);
         }
 
         article table {
-          background: var(--table, #f0e5d7);
+          background: light-dark(#f0e5d7, #392d26);
         }
 
         article {
-          border-color: var(--border, #ddcebc);
+          border-color: light-dark(#ddcebc, #614d40);
         }
 
         article tr + tr td {
-          border-color: var(--row-border, #faf7f0);
+          border-color: light-dark(#faf7f0, #614d40);
         }
 
         /* Drink illustrations */
         svg > rect[fill="#f4e3ce"] {
-          fill: var(--caramel, #f4e3ce);
+          fill: light-dark(#f4e3ce, #493427);
         }
         svg > rect[fill="#e3e8df"] {
-          fill: var(--sage, #e3e8df);
+          fill: light-dark(#e3e8df, #303e38);
         }
         svg > rect[fill="#e4e9dc"] {
-          fill: var(--olive, #e4e9dc);
+          fill: light-dark(#e4e9dc, #384132);
         }
         svg > rect[fill="#e8e4da"] {
-          fill: var(--stone, #e8e4da);
+          fill: light-dark(#e8e4da, #403b35);
         }
         svg > rect[fill="#f1e5d7"] {
-          fill: var(--sand, #f1e5d7);
+          fill: light-dark(#f1e5d7, #443930);
         }
         svg > rect[fill="#f3e1cf"] {
-          fill: var(--cocoa, #f3e1cf);
+          fill: light-dark(#f3e1cf, #49312b);
         }
         svg > rect[fill="#f6e4db"] {
-          fill: var(--rose, #f6e4db);
+          fill: light-dark(#f6e4db, #493336);
         }
         svg > rect[fill="#f7e9d8"] {
-          fill: var(--almond, #f7e9d8);
+          fill: light-dark(#f7e9d8, #4b3b2e);
         }
 
         article svg text {
-          fill: var(--caption, #392516);
+          fill: light-dark(#392516, #fff2df);
         }
 
         svg ellipse[fill="#492315"] {
-          fill: var(--shadow, #492315);
+          fill: light-dark(#492315, #000);
         }
 
         /* Keep ratio bars and their legend dots in sync. */
         svg rect[fill="#743719"],
         font[color="#743719"] {
-          color: var(--coffee, #743719);
+          color: light-dark(#743719, #d88a59);
           fill: currentColor;
         }
         svg rect[fill="#6c9eb1"],
         font[color="#6c9eb1"] {
-          color: var(--water, #6c9eb1);
+          color: light-dark(#6c9eb1, #84c6e2);
           fill: currentColor;
         }
         svg rect[fill="#c99048"],
         font[color="#c99048"] {
-          color: var(--milk, #c99048);
+          color: light-dark(#c99048, #ffda95);
           fill: currentColor;
         }
         svg rect[fill="#537d5d"],
         font[color="#537d5d"] {
-          color: var(--mint, #537d5d);
+          color: light-dark(#537d5d, #89cc92);
           fill: currentColor;
         }
       }
