@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee Scaler • Espresso drinks</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#faf7f0, #211a16);
+        --ink: light-dark(#332318, #faf0e4);
+        --accent: light-dark(#704029, #efbd91);
+        --line: light-dark(#cbb59f, #816958);
+        --panel: light-dark(#f4e3ce, #49312b);
+        accent-color: var(--accent);
+      }
+      :root:has(#theme-toggle:checked) { color-scheme: dark; }
+      .light-label { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:has(#theme-toggle:checked) { color-scheme: light; }
+        .dark-label { display: none; }
+        .light-label { display: inline; }
+      }
+      body {
+        max-width: 760px;
+        margin: auto;
+        padding: 0 16px 2rem;
+        background: var(--paper);
+        color: var(--ink);
+        text-align: center;
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
+      a { color: var(--accent); }
+      header, .theme, .sizes {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .25rem;
+      }
+      header { flex-wrap: wrap; column-gap: 1rem; }
+      h1 { margin-bottom: 0; }
+      h1 + p { margin-top: .25rem; }
+      button, select {
+        cursor: pointer;
+        font: inherit;
+        color: var(--accent);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: .5rem 1rem;
+      }
+      select { width: min(100%, 20rem); font-weight: bold; }
+      button:hover, select:hover { border-color: var(--accent); }
+      button[aria-pressed="true"] { color: var(--paper); background: var(--accent); }
+      button:disabled { opacity: .55; cursor: default; }
+      .builder {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 2rem;
+        margin: 1.5rem 0 1rem;
+        border-block: 1px solid var(--line);
+        padding: 1.5rem 0;
+      }
+      figure {
+        background: var(--panel);
+        margin: 0;
+        border-radius: 12px;
+        padding: 1rem 0;
+      }
+      svg { display: block; width: 100%; margin: auto; }
+      @media (prefers-reduced-motion: no-preference) {
+        svg rect[id$="-layer"] {
+          transition: y 220ms ease-out, height 220ms ease-out;
+        }
+        #cup { transition: transform 220ms ease-out; }
+      }
+      figcaption { font-size: 1.25rem; font-weight: bold; }
+      .sizes { margin-bottom: 1rem; }
+      .sizes strong { margin-right: auto; }
+      .ingredient {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        text-align: left;
+        margin: .55rem 0;
+      }
+      .ingredient label::before {
+        content: "";
+        display: inline-block;
+        width: .75rem;
+        height: .75rem;
+        margin-right: .5rem;
+        border-radius: 50%;
+        border: 1px solid #977b63;
+        background: var(--sample);
+      }
+      input[type="range"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 28px;
+        cursor: pointer;
+        margin: 0;
+      }
+      input[type="range"]:disabled { cursor: default; }
+      #reset { margin-top: .4rem; }
+      @media (max-width: 600px) {
+        .builder { grid-template-columns: 1fr; gap: 1rem; padding: 1rem 0; margin-top: 1rem; }
+        figure { padding: .25rem 0 .5rem; }
+        svg { max-width: 220px; }
+        .sizes { flex-wrap: wrap; }
+        button { padding-inline: .75rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main navigation">
+        <a href="index.html" lang="sk" hreflang="sk">Slovenčina</a>
+        ·
+        <a href="en.html">English</a>
+        ·
+        <strong aria-current="page">Coffee Scaler</strong>
+      </nav>
+      <label class="theme">
+        <input id="theme-toggle" type="checkbox" autocomplete="off" />
+        <span class="dark-label">Dark mode</span>
+        <span class="light-label">Light mode</span>
+      </label>
+    </header>
+    <main>
+      <h1>Coffee Scaler</h1>
+      <p>Choose a drink and set the amount you have. The other ingredients scale to match.</p>
+      <noscript>Enable JavaScript to scale a recipe, or <a href="en.html">browse the recipes</a>.</noscript>
+      <div id="mixer" hidden>
+        <select id="drink" aria-label="Drink preset" autocomplete="off">
+          <!-- Amounts in ml, in slider order: espresso, milk, added water, foam. -->
+          <optgroup label="Black coffee">
+            <option value="30,0,0,0">Espresso</option>
+            <option value="60,0,0,0">Doppio</option>
+            <option value="30,0,120,0">Americano</option>
+            <option value="30,0,200,0">Mild Americano</option>
+            <option value="20,0,0,0">Ristretto</option>
+            <option value="60,0,0,0">Lungo</option>
+            <option value="30,0,100,0">Long black</option>
+            <option value="90,0,0,0">Triple espresso</option>
+          </optgroup>
+          <optgroup label="Milk drinks">
+            <option value="25,95,0,30" selected>Cappuccino</option>
+            <option value="25,135,0,40">Mild cappuccino</option>
+            <option value="30,175,0,15">Caffè latte</option>
+            <option value="60,95,0,10">Flat white</option>
+            <option value="30,0,0,5">Macchiato</option>
+            <option value="30,25,0,5">Cortado</option>
+            <option value="30,170,0,50">Latte macchiato</option>
+          </optgroup>
+        </select>
+        <div class="builder">
+          <figure>
+            <svg viewBox="0 0 340 280" aria-hidden="true">
+              <defs>
+                <linearGradient id="glass">
+                  <stop stop-color="#ad8e75" />
+                  <stop offset=".08" stop-color="#fffcf6" />
+                  <stop offset=".25" stop-color="#e4d3bf" />
+                  <stop offset=".68" stop-color="#ae9077" />
+                  <stop offset=".92" stop-color="#fffaf4" />
+                  <stop offset="1" stop-color="#b39a85" />
+                </linearGradient>
+                <linearGradient id="shine">
+                  <stop stop-color="#3d1a09" stop-opacity=".22" />
+                  <stop offset=".16" stop-color="#fff" stop-opacity=".19" />
+                  <stop offset=".48" stop-color="#fff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#472210" stop-opacity=".18" />
+                </linearGradient>
+                <pattern id="bubbles" width="31" height="19" patternUnits="userSpaceOnUse">
+                  <rect width="31" height="19" fill="#fffdf8" />
+                  <g fill="#e1c8a9">
+                    <circle cx="6" cy="5" r="1.5" />
+                    <circle cx="11" cy="8" r=".8" />
+                    <circle cx="24" cy="14" r="1.1" />
+                  </g>
+                </pattern>
+                <clipPath id="inside">
+                  <path d="M56 0H244V169Q244 200 213 200H87Q56 200 56 169Z" />
+                </clipPath>
+                <path id="handle" d="M247 45C331 21 322 145 244 156" />
+              </defs>
+              <ellipse cx="169" cy="250" rx="131" ry="12" fill="#42210e" opacity=".14" />
+              <ellipse cx="150" cy="248" rx="96" ry="7" fill="#42210e" opacity=".22" />
+              <g transform="translate(0 232)">
+                <g id="cup">
+                  <use href="#handle" stroke="#ad8e75" stroke-width="20" fill="none" />
+                  <use href="#handle" stroke="url(#glass)" stroke-width="16" fill="none" />
+                  <path d="M46 -5H254V174Q254 216 212 216H88Q46 216 46 174Z"
+                        fill="url(#glass)" stroke="#ac8b70" />
+                  <g clip-path="url(#inside)">
+                    <rect x="56" width="188" height="200" fill="var(--panel)" />
+                    <rect id="espresso-layer" x="56" width="188" fill="#743719" />
+                    <rect id="water-layer" x="56" width="188" fill="#99cddd" />
+                    <rect id="milk-layer" x="56" width="188" fill="#f7dfb4" />
+                    <rect id="foam-layer" x="56" width="188" fill="url(#bubbles)" />
+                    <rect x="56" width="188" height="200" fill="url(#shine)" />
+                    <path d="M69 8V164Q69 182 81 186" stroke="white" opacity=".42"
+                          fill="none" stroke-width="6" stroke-linecap="round" />
+                    <path d="M231 9V163" stroke="white" opacity=".35" stroke-width="3" />
+                  </g>
+                  <rect x="43" y="-8" width="214" height="9" rx="4.5"
+                        fill="url(#glass)" stroke="#aa8a6e" />
+                </g>
+              </g>
+            </svg>
+            <figcaption id="total" aria-live="polite"></figcaption>
+          </figure>
+          <div>
+            <div class="sizes" role="group" aria-labelledby="size-label">
+              <strong id="size-label">Cup size</strong>
+              <button value="250" aria-pressed="true">250 ml</button>
+              <button value="400" aria-pressed="false">400 ml</button>
+            </div>
+            <div class="ingredient" style="--sample: #743719">
+              <label for="espresso">Espresso</label>
+              <output for="espresso"></output>
+              <input id="espresso" type="range" min="0" max="250" step="0.1" value="0" />
+            </div>
+            <div class="ingredient" style="--sample: #f7dfb4">
+              <label for="milk">Milk</label>
+              <output for="milk"></output>
+              <input id="milk" type="range" min="0" max="250" step="0.1" value="0" />
+            </div>
+            <div class="ingredient" style="--sample: #99cddd">
+              <label for="water">Water</label>
+              <output for="water"></output>
+              <input id="water" type="range" min="0" max="250" step="0.1" value="0" />
+            </div>
+            <div class="ingredient" style="--sample: #fffdf8">
+              <label for="foam">Foam</label>
+              <output for="foam"></output>
+              <input id="foam" type="range" min="0" max="250" step="0.1" value="0" />
+            </div>
+            <button id="reset">Reset recipe</button>
+          </div>
+        </div>
+        <small>Milk and foam are shown separately. Foam amounts are estimates unless specified in the recipe.</small>
+      </div>
+    </main>
+    <script>
+      const drink = document.querySelector("#drink");
+      const sizes = document.querySelectorAll(".sizes button");
+      const sliders = [...document.querySelectorAll('input[type="range"]')];
+      const layers = document.querySelectorAll('svg rect[id$="-layer"]');
+      let capacity = 250;
+      let total;
+
+      const format = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+      let recipe, recipeTotal;
+
+      function render(volume) {
+        total = Math.min(volume, capacity);
+        document.querySelector("#total").textContent = format.format(total) + " / " + capacity + " ml";
+        sizes[0].disabled = total > 250;
+        for (const button of sizes) {
+          button.setAttribute("aria-pressed", Number(button.value) === capacity);
+        }
+        // Keep the base stationary as the glass grows taller.
+        const scale = capacity === 250 ? 0.75 : 1;
+        document.querySelector("#cup").setAttribute("transform", "scale(1 " + scale + ") translate(0 -200)");
+
+        // Use the original proportions for both the drawing and the readouts.
+        const amounts = {};
+        sliders.forEach((slider, i) => {
+          const ml = total * recipe[i] / recipeTotal;
+          amounts[slider.id] = ml;
+          slider.disabled = recipe[i] === 0;
+          // Round the last tick up so a full cup is always reachable.
+          slider.max = Math.ceil(10 * capacity * recipe[i] / recipeTotal) / 10;
+          slider.value = total === capacity ? slider.max : ml;
+          const amount = format.format(ml) + " ml";
+          document.querySelector('output[for="' + slider.id + '"]').value = amount;
+          slider.setAttribute("aria-valuetext", amount);
+        });
+        let y = 200;
+        for (const layer of layers) {
+          const height = 200 * amounts[layer.id.replace("-layer", "")] / capacity;
+          y -= height;
+          layer.setAttribute("y", y);
+          layer.setAttribute("height", height);
+        }
+      }
+
+      function resetRecipe() {
+        recipe = drink.value.split(",").map(Number);
+        recipeTotal = recipe.reduce((sum, ml) => sum + ml, 0);
+        render(recipeTotal);
+      }
+
+      drink.onchange = resetRecipe;
+      document.querySelector("#reset").onclick = resetRecipe;
+      sliders.forEach((slider, i) => {
+        slider.oninput = () => render(slider.valueAsNumber * recipeTotal / recipe[i]);
+      });
+      for (const button of sizes) {
+        button.onclick = () => {
+          capacity = Number(button.value);
+          render(total);
+        };
+      }
+      resetRecipe();
+      document.querySelector("#mixer").hidden = false;
+    </script>
+  </body>
+</html>
